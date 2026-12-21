@@ -4,9 +4,9 @@ public class PackageFileGenerator {
     let packageName: String
     let targetName: String
     let hasTests: Bool
-    let capRepoName = "capacitor-swift-pm"
-    let capLocation = "https://github.com/ionic-team/capacitor-swift-pm.git"
-    let capVersion = "8.0.0"
+    let capRepoName = "capacitor"
+    let capLocation = "https://github.com/ionic-team/capacitor.git"
+    let capVersion = "9.0.0"
 
     var packageText: String {
         var testTargetText = ""
@@ -25,7 +25,7 @@ public class PackageFileGenerator {
 
             let package = Package(
                 name: "\(packageName)",
-                platforms: [.iOS(.v15)],
+                platforms: [.iOS(.v16)],
                 products: [
                     .library(
                         name: "\(packageName)",
@@ -38,8 +38,7 @@ public class PackageFileGenerator {
                     .target(
                         name: "\(targetName)",
                         dependencies: [
-                            .product(name: "Capacitor", package: "\(capRepoName)"),
-                            .product(name: "Cordova", package: "\(capRepoName)")
+                            .product(name: "Capacitor", package: "\(capRepoName)")
                         ],
                         path: "ios/Sources/\(targetName)")\(testTargetText)
                 ]
